@@ -1,0 +1,2 @@
+import {useApi} from '../hooks/useApi'; import DataTable from '../components/DataTable'; import PermissionMatrix from '../components/PermissionMatrix';
+export default function Team(){const users=useApi('/team/users',[]); const roles=useApi('/team/roles',[]); return <div><DataTable columns={[{key:'username',label:'Username'},{key:'email',label:'Email'},{key:'role',label:'Role'}]} rows={users.data?.users||[]}/><PermissionMatrix roles={roles.data?.roles||[]}/></div>}

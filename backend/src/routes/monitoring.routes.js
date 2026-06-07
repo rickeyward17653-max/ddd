@@ -1,0 +1,10 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const mon=require('../services/monitoring.service');
+const router=express.Router(); router.use(requireAuth);
+router.get('/monitoring/metrics',(req,res)=>res.json({ok:true,metrics:mon.metrics()}));
+router.get('/monitoring/uptime',(req,res)=>res.json({ok:true,uptime:require('../services/jsonDb.service').read('uptime')}));
+router.get('/monitoring/alerts',(req,res)=>res.json({ok:true,alerts:mon.alerts()}));
+router.post('/monitoring/alerts',(req,res)=>res.json({ok:true,alert:mon.upsertAlert(req.body)}));
+router.post('/monitoring/alerts/:id/enable',(req,res)=>res.json({ok:true}));
+router.post('/monitoring/alerts/:id/disable',(req,res)=>res.json({ok:true}));
+router.post('/monitoring/test-notification',(req,res)=>res.json(require('../services/notification.service').test(req.body)));
+module.exports=router;

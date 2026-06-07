@@ -1,0 +1,1 @@
+export default function OutputDrawer({open,onClose,title='Output',children}){return open?<div className='drawer'><div className='drawer-head'><b>{title}</b><button onClick={onClose}>×</button></div><pre>{children}</pre></div>:null}

@@ -1,0 +1,6 @@
+{
+  "id": "blog-basic",
+  "type": "static",
+  "name": "Blog Basic",
+  "requiresDatabase": false
+}

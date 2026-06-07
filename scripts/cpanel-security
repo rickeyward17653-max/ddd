@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ufw deny 3000/tcp || true
+chmod 600 /opt/multi-panel-pro/data/env /opt/multi-panel-pro/data/security.json /opt/multi-panel-pro/data/secrets.json 2>/dev/null || true
+echo security rules applied

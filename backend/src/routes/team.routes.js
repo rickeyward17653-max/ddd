@@ -1,0 +1,12 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const team=require('../services/team.service');
+const router=express.Router(); router.use(requireAuth);
+router.get('/team/users',(req,res)=>res.json({ok:true,users:team.users()}));
+router.post('/team/users',(req,res)=>res.json({ok:true,user:team.addUser(req.body)}));
+router.post('/team/invite',(req,res)=>res.json({ok:true,invite:{email:req.body.email,status:'sent-placeholder'}}));
+router.post('/team/users/:id/role',(req,res)=>res.json({ok:true,message:'role updated'}));
+router.delete('/team/users/:id',(req,res)=>res.json({ok:true}));
+router.get('/team/roles',(req,res)=>res.json({ok:true,roles:team.roles()}));
+router.get('/team/permissions',(req,res)=>res.json({ok:true,permissions:team.permissions}));
+router.get('/team/quota',(req,res)=>res.json({ok:true,quota:team.quota()}));
+router.post('/team/quota',(req,res)=>res.json({ok:true,quota:team.setQuota(req.body)}));
+module.exports=router;

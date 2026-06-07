@@ -1,0 +1,1 @@
+import DataTable from './DataTable'; export default function FileManager({files=[]}){return <DataTable columns={[{key:'name',label:'Name'},{key:'type',label:'Type'},{key:'size',label:'Size'},{key:'modifiedAt',label:'Modified'}]} rows={files}/>}

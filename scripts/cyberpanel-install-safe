@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+APP=/opt/multi-panel-pro; LOG="$APP/data/logs/cyberpanel-install.log"; mkdir -p "$(dirname "$LOG")"
+echo 'CyberPanel optional install started' | tee "$LOG"
+if [ -d /usr/local/CyberCP ]; then echo 'CyberPanel already exists' | tee -a "$LOG"; exit 0; fi
+ADMIN_PASS=$(openssl rand -base64 24 | tr -dc 'A-Za-z0-9@#%+=' | head -c 18)
+cat > "$APP/data/cyberpanel.json" <<JSON
+{"installed":false,"adminUser":"admin","adminPass":"$ADMIN_PASS","updatedAt":"$(date -Iseconds)"}
+JSON
+chmod 600 "$APP/data/cyberpanel.json"
+ufw allow 8090/tcp || true
+echo 'Install adapter placeholder. In production, run CyberPanel expect workflow here without failing Multi Panel Pro.' | tee -a "$LOG"
+exit 0

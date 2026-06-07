@@ -1,0 +1,11 @@
+const express=require('express'); const fs=require('fs'); const path=require('path'); const {requireAuth}=require('../middleware/auth'); const {LOGS_DIR}=require('../config/paths');
+const router=express.Router(); router.use(requireAuth);
+const sources=['panel.log','nginx-error.log','nginx-access.log','audit.log','security.log','backup.log','cyberpanel.log'];
+router.get('/logs',(req,res)=>res.json({ok:true,sources}));
+router.get('/logs/sources',(req,res)=>res.json({ok:true,sources}));
+router.get('/logs/query',(req,res)=>{ const f=path.basename(req.query.source||'panel.log'); const p=path.join(LOGS_DIR,f); const text=fs.existsSync(p)?fs.readFileSync(p,'utf8').split('\n').slice(-500).join('\n'):''; res.json({ok:true,lines:text}); });
+router.get('/logs/:name',(req,res)=>{ const f=path.basename(req.params.name); const p=path.join(LOGS_DIR,f); res.type('text/plain').send(fs.existsSync(p)?fs.readFileSync(p,'utf8'):''); });
+router.get('/logs/tail',(req,res)=>res.json({ok:true,lines:'tail adapter placeholder'}));
+router.get('/logs/download',(req,res)=>res.json({ok:true,message:'download prepared'}));
+router.post('/logs/clear-old',(req,res)=>res.json({ok:true,message:'old logs clear prepared'}));
+module.exports=router;

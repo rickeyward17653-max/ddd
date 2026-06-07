@@ -1,0 +1,1 @@
+export default function PermissionMatrix({roles=[]}){return <div className='grid'>{roles.map(r=><div className='card' key={r.name}><b>{r.name}</b><p>{(r.permissions||[]).join(', ')}</p></div>)}</div>}

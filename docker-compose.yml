@@ -1,0 +1,10 @@
+services:
+  multi-panel-pro:
+    build: ./backend
+    network_mode: host
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - /opt/multi-panel-pro/data:/opt/multi-panel-pro/data
+      - /opt/multi-panel-pro/sites:/opt/multi-panel-pro/sites
+      - /opt/multi-panel-pro/backups:/opt/multi-panel-pro/backups

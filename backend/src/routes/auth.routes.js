@@ -1,0 +1,7 @@
+const express=require('express'); const bcrypt=require('bcryptjs'); const db=require('../services/jsonDb.service'); const audit=require('../services/audit.service'); const rateLimit=require('../middleware/rateLimit');
+const router=express.Router();
+router.post('/login', rateLimit(5,10*60*1000), async(req,res)=>{ const {username,password}=req.body; const users=db.read('users'); const user=users.find(u=>u.username===username); const ok=user && (user.passwordHash? await bcrypt.compare(password||'',user.passwordHash) : password===process.env.ADMIN_PASS); if(!ok){ audit.add('login.fail',username||'unknown',{ip:req.ip}); return res.status(401).json({ok:false,message:'Invalid login'}); } req.session.user={id:user.id,username:user.username,role:user.role||'Owner'}; audit.add('login.success',username,{ip:req.ip}); res.json({ok:true,user:req.session.user}); });
+router.post('/logout',(req,res)=>{ const u=req.session?.user?.username; req.session.destroy(()=>{audit.add('logout',u||'unknown'); res.json({ok:true});}); });
+router.get('/me',(req,res)=>res.json({ok:true,user:req.session?.user||null}));
+router.post('/change-password', async(req,res)=>{ if(!req.session?.user) return res.status(401).json({ok:false}); const hash=await bcrypt.hash(req.body.password,12); db.update('users', users=>users.map(u=>u.username===req.session.user.username?{...u,passwordHash:hash}:u)); audit.add('password.change',req.session.user.username); res.json({ok:true}); });
+module.exports=router;

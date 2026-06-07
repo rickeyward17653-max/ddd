@@ -1,0 +1,15 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const db=require('../services/jsonDb.service'); const jobs=require('../services/job.service'); const policies=require('../services/backupPolicy.service');
+const router=express.Router(); router.use(requireAuth);
+router.get('/backups',(req,res)=>res.json({ok:true,backups:db.read('backups')}));
+['full','data','config'].forEach(t=>router.post(`/backups/${t}`,(req,res)=>res.json({ok:true,job:jobs.create('backup_'+t,req.body,req.session.user.username)})));
+router.post('/backups/site/:name',(req,res)=>res.json({ok:true,job:jobs.create('backup_site',{site:req.params.name},req.session.user.username)}));
+router.get('/backups/:id/download',(req,res)=>res.json({ok:true,message:'download link prepared',id:req.params.id}));
+router.post('/backups/:id/restore',(req,res)=>res.json({ok:true,job:jobs.create('restore_backup',{id:req.params.id},req.session.user.username)}));
+router.delete('/backups/:id',(req,res)=>{db.update('backups',a=>a.filter(b=>b.id!==req.params.id));res.json({ok:true})});
+router.get('/backups/policies',(req,res)=>res.json({ok:true,policies:policies.list()}));
+router.post('/backups/policies',(req,res)=>res.json({ok:true,policy:policies.save(req.body)}));
+router.put('/backups/policies/:id',(req,res)=>res.json({ok:true,policy:policies.save({...req.body,id:req.params.id})}));
+router.delete('/backups/policies/:id',(req,res)=>{policies.remove(req.params.id);res.json({ok:true})});
+router.post('/backups/:id/sync-remote',(req,res)=>res.json({ok:true,job:jobs.create('backup_remote_sync',{id:req.params.id},req.session.user.username)}));
+router.post('/backups/:id/test-restore',(req,res)=>res.json({ok:true,job:jobs.create('backup_test_restore',{id:req.params.id},req.session.user.username)}));
+module.exports=router;

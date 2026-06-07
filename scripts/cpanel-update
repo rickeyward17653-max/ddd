@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+APP=/opt/multi-panel-pro; REPO_URL=${REPO_URL:?set REPO_URL}; TS=$(date +%Y%m%d%H%M%S); REL="$APP/releases/update-$TS"; PREV="$APP/releases/previous-$TS"
+echo '[1/8] quick backup'; multi-panel-backup data || true
+mkdir -p "$APP/releases"; git clone "$REPO_URL" "$REL"
+echo '[2/8] build backend'; cd "$REL/backend"; npm install --omit=dev; node --check src/server.js
+echo '[3/8] build frontend'; cd "$REL/frontend"; npm install; npm run build; test -f dist/index.html
+mkdir -p "$PREV"; rsync -a "$APP/backend" "$PREV/" || true; rsync -a "$APP/frontend" "$PREV/" || true; rsync -a "$APP/scripts" "$PREV/" || true
+echo '[4/8] deploy release'; rsync -a --delete "$REL/backend" "$APP/"; rsync -a --delete "$REL/frontend" "$APP/"; rsync -a --delete "$REL/scripts" "$APP/"; rsync -a --delete "$REL/systemd" "$APP/"; rsync -a --delete "$REL/frontend/dist/" "$APP/backend/public/"
+echo '[5/8] restart'; systemctl daemon-reload; systemctl restart multi-panel-pro; sleep 2
+if ! curl -fsS http://127.0.0.1:3000/health >/dev/null; then echo 'Update failed, rollback'; rsync -a --delete "$PREV/backend" "$APP/"; rsync -a --delete "$PREV/frontend" "$APP/"; rsync -a --delete "$PREV/scripts" "$APP/"; systemctl restart multi-panel-pro; exit 1; fi
+echo 'Update success'

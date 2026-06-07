@@ -1,0 +1,6 @@
+{
+  "id": "laravel-app",
+  "type": "laravel",
+  "name": "Laravel App",
+  "requiresDatabase": true
+}

@@ -1,0 +1,1 @@
+import Sidebar from './Sidebar'; import Topbar from './Topbar'; export default function Layout({page,setPage,children}){return <div className='app'><Sidebar page={page} setPage={setPage}/><main><Topbar title={page}/>{children}</main></div>}

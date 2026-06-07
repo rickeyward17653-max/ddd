@@ -1,0 +1,6 @@
+{
+  "id": "woocommerce-store",
+  "type": "wordpress",
+  "name": "Woocommerce Store",
+  "requiresDatabase": true
+}

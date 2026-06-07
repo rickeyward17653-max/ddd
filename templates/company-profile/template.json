@@ -1,0 +1,6 @@
+{
+  "id": "company-profile",
+  "type": "static",
+  "name": "Company Profile",
+  "requiresDatabase": false
+}

@@ -1,0 +1,3 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const smtp=require('../services/smtp.service'); const router=express.Router(); router.use(requireAuth);
+router.get('/settings/smtp',(req,res)=>res.json({ok:true,smtp:smtp.settings()})); router.post('/settings/smtp',(req,res)=>res.json({ok:true,smtp:smtp.save(req.body)})); router.post('/settings/smtp/test',(req,res)=>res.json(smtp.test(req.body))); router.get('/sites/:name/smtp',(req,res)=>res.json({ok:true,smtp:null})); router.post('/sites/:name/smtp',(req,res)=>res.json({ok:true,site:req.params.name,smtp:req.body}));
+module.exports=router;

@@ -1,0 +1,9 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const deployment=require('../services/deployment.service'); const validators=require('../utils/validators'); const db=require('../services/jsonDb.service'); const jobs=require('../services/job.service');
+const router=express.Router(); router.use(requireAuth);
+function validateCreate(body){ const site=body.siteName||body.site; const repo=body.repoUrl||body.templateRepoUrl; if(!validators.siteName(site||'')) return 'Tên website không hợp lệ. Ví dụ đúng: my-shop'; if(!repo||!validators.githubUrl(repo)) return 'Bắt buộc nhập link GitHub template/source hợp lệ. Ví dụ: https://github.com/user/template.git'; if(!validators.branch(body.branch||'main')) return 'Branch không hợp lệ'; if(!validators.runtime(body.runtime||'auto')) return 'Runtime không hợp lệ'; if(body.domain&&!validators.domain(body.domain)) return 'Domain không hợp lệ'; return null; }
+router.post('/deploy',(req,res)=>{ const err=validateCreate(req.body); if(err) return res.status(400).json({ok:false,message:err}); const job=deployment.deploy(req.body,req.session.user.username); res.json({ok:true,message:'Deploy job created',job}); });
+router.post('/create-website',(req,res)=>{ const err=validateCreate(req.body); if(err) return res.status(400).json({ok:false,message:err}); const job=deployment.deploy(req.body,req.session.user.username); res.json({ok:true,message:'Website creation started',job}); });
+router.get('/deploy/jobs',(req,res)=>res.json({ok:true,jobs:db.read('jobs').filter(j=>['deploy','template_deploy','rollback'].includes(j.type))}));
+router.get('/deploy/jobs/:id',(req,res)=>res.json({ok:true,job:jobs.get(req.params.id)}));
+router.get('/deploy/jobs/:id/logs',(req,res)=>res.type('text/plain').send(jobs.logs(req.params.id)));
+module.exports=router;

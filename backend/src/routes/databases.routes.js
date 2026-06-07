@@ -1,0 +1,11 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const svc=require('../services/database.service');
+const router=express.Router(); router.use(requireAuth);
+router.get('/databases',(req,res)=>res.json({ok:true,databases:svc.list()}));
+router.post('/databases',(req,res)=>res.json({ok:true,job:svc.create(req.body,req.session.user.username)}));
+router.get('/databases/:id',(req,res)=>res.json({ok:true,database:svc.list().find(x=>x.id===req.params.id)}));
+router.post('/databases/:id/assign-site',(req,res)=>res.json({ok:true,database:svc.update(req.params.id,{assignedSite:req.body.site})}));
+router.post('/databases/:id/backup',(req,res)=>res.json({ok:true,job:svc.backup(req.params.id,req.session.user.username)}));
+router.post('/databases/:id/restore',(req,res)=>res.json({ok:true,job:svc.restore(req.params.id,req.body,req.session.user.username)}));
+router.post('/databases/:id/rotate-password',(req,res)=>res.json({ok:true,job:svc.rotate(req.params.id,req.session.user.username)}));
+router.delete('/databases/:id',(req,res)=>{svc.remove(req.params.id);res.json({ok:true})});
+module.exports=router;

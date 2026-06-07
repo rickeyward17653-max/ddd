@@ -1,0 +1,6 @@
+{
+  "id": "node-api",
+  "type": "node",
+  "name": "Node Api",
+  "requiresDatabase": false
+}

@@ -1,0 +1,2 @@
+import {useApi} from '../hooks/useApi'; import {useState} from 'react'; import LogViewer from '../components/LogViewer'; import {get} from '../api/client';
+export default function Logs(){const {data}=useApi('/logs/sources',[]); const[text,setText]=useState(''); async function load(s){const r=await get('/logs/query?source='+encodeURIComponent(s));setText(r.lines)} return <div className='split'>{<div>{(data?.sources||[]).map(s=><button className='source' onClick={()=>load(s)} key={s}>{s}</button>)}</div>}<LogViewer text={text}/></div>}

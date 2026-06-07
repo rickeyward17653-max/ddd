@@ -1,0 +1,6 @@
+{
+  "id": "wordpress-site",
+  "type": "wordpress",
+  "name": "Wordpress Site",
+  "requiresDatabase": true
+}

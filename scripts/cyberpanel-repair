@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ufw allow 8090/tcp || true
+systemctl restart lscpd lsws cyberpanel 2>/dev/null || true
+ss -tulnp | grep :8090 || true
+echo cyberpanel repair complete

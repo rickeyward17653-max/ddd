@@ -1,0 +1,114 @@
+[
+  {
+    "file": "backend/src/routes/alerts.routes.js",
+    "module": "alerts.routes.js"
+  },
+  {
+    "file": "backend/src/routes/apiTokens.routes.js",
+    "module": "apiTokens.routes.js"
+  },
+  {
+    "file": "backend/src/routes/auth.routes.js",
+    "module": "auth.routes.js"
+  },
+  {
+    "file": "backend/src/routes/backups.routes.js",
+    "module": "backups.routes.js"
+  },
+  {
+    "file": "backend/src/routes/cron.routes.js",
+    "module": "cron.routes.js"
+  },
+  {
+    "file": "backend/src/routes/cyberpanel.routes.js",
+    "module": "cyberpanel.routes.js"
+  },
+  {
+    "file": "backend/src/routes/dashboard.routes.js",
+    "module": "dashboard.routes.js"
+  },
+  {
+    "file": "backend/src/routes/databases.routes.js",
+    "module": "databases.routes.js"
+  },
+  {
+    "file": "backend/src/routes/deploy.routes.js",
+    "module": "deploy.routes.js"
+  },
+  {
+    "file": "backend/src/routes/deployments.routes.js",
+    "module": "deployments.routes.js"
+  },
+  {
+    "file": "backend/src/routes/domains.routes.js",
+    "module": "domains.routes.js"
+  },
+  {
+    "file": "backend/src/routes/env.routes.js",
+    "module": "env.routes.js"
+  },
+  {
+    "file": "backend/src/routes/files.routes.js",
+    "module": "files.routes.js"
+  },
+  {
+    "file": "backend/src/routes/health.routes.js",
+    "module": "health.routes.js"
+  },
+  {
+    "file": "backend/src/routes/integrations.routes.js",
+    "module": "integrations.routes.js"
+  },
+  {
+    "file": "backend/src/routes/jobs.routes.js",
+    "module": "jobs.routes.js"
+  },
+  {
+    "file": "backend/src/routes/logs.routes.js",
+    "module": "logs.routes.js"
+  },
+  {
+    "file": "backend/src/routes/monitoring.routes.js",
+    "module": "monitoring.routes.js"
+  },
+  {
+    "file": "backend/src/routes/performance.routes.js",
+    "module": "performance.routes.js"
+  },
+  {
+    "file": "backend/src/routes/security.routes.js",
+    "module": "security.routes.js"
+  },
+  {
+    "file": "backend/src/routes/settings.routes.js",
+    "module": "settings.routes.js"
+  },
+  {
+    "file": "backend/src/routes/smtp.routes.js",
+    "module": "smtp.routes.js"
+  },
+  {
+    "file": "backend/src/routes/team.routes.js",
+    "module": "team.routes.js"
+  },
+  {
+    "file": "backend/src/routes/templates.routes.js",
+    "module": "templates.routes.js"
+  },
+  {
+    "file": "backend/src/routes/tools.routes.js",
+    "module": "tools.routes.js"
+  },
+  {
+    "file": "backend/src/routes/webhooks.routes.js",
+    "module": "webhooks.routes.js"
+  },
+  {
+    "file": "backend/src/routes/websites.routes.js",
+    "module": "websites.routes.js"
+  },
+  {
+    "file": "backend/src/routes/wordpress.routes.js",
+    "module": "wordpress.routes.js"
+  }
+]

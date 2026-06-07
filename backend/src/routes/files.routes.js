@@ -1,0 +1,12 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const fm=require('../services/fileManager.service');
+const router=express.Router(); router.use(requireAuth);
+router.get('/sites/:name/files',(req,res)=>res.json({ok:true,files:fm.list(req.params.name,req.query.path||'')}));
+router.get('/sites/:name/files/download',(req,res)=>res.download(fm.safe(req.params.name,req.query.path||'')));
+router.put('/sites/:name/files/write',(req,res)=>{fm.write(req.params.name,req.body.path,req.body.content,req.session.user.username);res.json({ok:true})});
+router.post('/sites/:name/files/folder',(req,res)=>{fm.mkdir(req.params.name,req.body.path);res.json({ok:true})});
+router.delete('/sites/:name/files',(req,res)=>{fm.remove(req.params.name,req.body.path,req.session.user.username);res.json({ok:true})});
+router.post('/sites/:name/files/upload',(req,res)=>res.json({ok:true,message:'upload adapter placeholder; use multipart adapter on VPS'}));
+router.post('/sites/:name/files/rename',(req,res)=>res.json({ok:true,message:'rename prepared'}));
+router.post('/sites/:name/files/zip',(req,res)=>res.json({ok:true,job:{type:'file_zip'}}));
+router.post('/sites/:name/files/unzip',(req,res)=>res.json({ok:true,job:{type:'file_unzip'}}));
+module.exports=router;

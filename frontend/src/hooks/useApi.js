@@ -1,0 +1,2 @@
+import {useEffect,useState} from 'react'; import {get} from '../api/client';
+export function useApi(path, deps=[]){ const [state,setState]=useState({loading:true,error:null,data:null}); async function load(){ setState(s=>({...s,loading:true,error:null})); try{setState({loading:false,error:null,data:await get(path)})}catch(e){setState({loading:false,error:e.message,data:null})} } useEffect(()=>{load()},deps); return {...state, reload:load}; }

@@ -1,0 +1,2 @@
+import {useApi} from '../hooks/useApi'; import MetricChart from '../components/MetricChart'; import Card from '../components/Card'; import AlertRuleForm from '../components/AlertRuleForm';
+export default function Monitoring(){const {data}=useApi('/monitoring/metrics',[]); return <div><Card title='CPU History'><MetricChart data={data?.metrics||[]}/></Card><Card title='Alert Rules'><AlertRuleForm/></Card></div>}

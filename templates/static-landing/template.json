@@ -1,0 +1,6 @@
+{
+  "id": "static-landing",
+  "type": "static",
+  "name": "Static Landing",
+  "requiresDatabase": false
+}

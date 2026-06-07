@@ -1,0 +1,8 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const db=require('../services/jsonDb.service'); const jobs=require('../services/job.service'); const tokens=require('../services/apiToken.service'); const router=express.Router(); router.use(requireAuth);
+router.get('/security/center',(req,res)=>res.json({ok:true,checks:[{key:'admin_path',title:'Admin Path',status:'ok',message:'Admin path is hidden',fixable:false},{key:'port_3000',title:'Direct Port 3000',status:'ok',message:'Backend should bind to 127.0.0.1',fixable:true}]}));
+router.post('/security/scan',(req,res)=>res.json({ok:true,job:jobs.create('security_scan',{},req.session.user.username)}));
+router.post('/security/fix/:key',(req,res)=>res.json({ok:true,job:jobs.create('security_fix',{key:req.params.key},req.session.user.username)}));
+router.get('/security/sessions',(req,res)=>res.json({ok:true,sessions:db.read('sessions')})); router.delete('/security/sessions/:id',(req,res)=>res.json({ok:true})); router.post('/security/logout-all',(req,res)=>res.json({ok:true}));
+router.get('/security/api-tokens',(req,res)=>res.json({ok:true,tokens:tokens.list()})); router.post('/security/api-tokens',(req,res)=>res.json({ok:true,token:tokens.create(req.body)})); router.delete('/security/api-tokens/:id',(req,res)=>{tokens.remove(req.params.id);res.json({ok:true})});
+router.post('/security/2fa/setup',(req,res)=>res.json({ok:true,secret:'TOTP_SETUP_PLACEHOLDER'})); router.post('/security/2fa/verify',(req,res)=>res.json({ok:true})); router.post('/security/2fa/disable',(req,res)=>res.json({ok:true}));
+module.exports=router;

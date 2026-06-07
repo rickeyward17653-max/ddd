@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+docker system prune -f || true
+find /opt/multi-panel-pro/data/logs -type f -mtime +14 -delete 2>/dev/null || true
+echo clean done

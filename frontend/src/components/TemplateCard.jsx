@@ -1,0 +1,1 @@
+import Button from './Button'; export default function TemplateCard({tpl,onDeploy}){return <div className='template'><div className='template-img'></div><h3>{tpl.name}</h3><p>{tpl.description}</p><small>{tpl.type}</small><Button onClick={()=>onDeploy(tpl)}>Use Template</Button></div>}

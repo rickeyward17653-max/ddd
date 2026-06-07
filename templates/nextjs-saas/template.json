@@ -1,0 +1,6 @@
+{
+  "id": "nextjs-saas",
+  "type": "nextjs",
+  "name": "Nextjs Saas",
+  "requiresDatabase": false
+}

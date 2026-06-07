@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+APP=/opt/multi-panel-pro; TYPE=${1:-full}; TS=$(date +%Y%m%d%H%M%S); OUT="$APP/backups/${TYPE}-${TS}.tar.gz"; mkdir -p "$APP/backups"
+case "$TYPE" in
+ full) tar -czf "$OUT" -C "$APP" data sites backend frontend scripts systemd 2>/dev/null || true;;
+ data) tar -czf "$OUT" -C "$APP" data;;
+ config) tar -czf "$OUT" /etc/nginx/sites-available /etc/systemd/system/multi-panel-pro.service "$APP/data/settings.json" 2>/dev/null || true;;
+ *) echo 'usage: cpanel-backup full|data|config'; exit 1;;
+esac
+sha256sum "$OUT" | tee "$OUT.sha256"
+echo "Backup created: $OUT"

@@ -1,0 +1,6 @@
+{
+  "id": "admin-dashboard",
+  "type": "node-build",
+  "name": "Admin Dashboard",
+  "requiresDatabase": false
+}

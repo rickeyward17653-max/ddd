@@ -1,0 +1,1 @@
+import Button from './Button'; export default function IntegrationCard({item,onConfigure}){return <div className='integration'><h3>{item.name}</h3><p>Status: {item.status}</p><Button onClick={()=>onConfigure(item)}>Configure</Button></div>}

@@ -1,0 +1,6 @@
+{
+  "id": "saas-landing",
+  "type": "node-build",
+  "name": "Saas Landing",
+  "requiresDatabase": false
+}

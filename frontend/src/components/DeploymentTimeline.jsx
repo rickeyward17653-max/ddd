@@ -1,0 +1,1 @@
+import StatusBadge from './StatusBadge'; export default function DeploymentTimeline({items=[]}){return <div className='timeline'>{items.map(d=><div className='timeline-item' key={d.id}><b>{d.environment}</b><span>{d.branch}</span><StatusBadge status={d.status}/><small>{d.id}</small></div>)}</div>}

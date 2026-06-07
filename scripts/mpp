@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+API=${MPP_API:-http://127.0.0.1:3000/api}
+case "${1:-}" in
+ sites) [ "${2:-}" = list ] && curl -fsS "$API/sites" || echo 'usage: mpp sites list';;
+ deploy) echo 'Use dashboard or API POST /api/deploy with session/API token';;
+ backup) multi-panel-backup "${3:-full}";;
+ logs) journalctl -u multi-panel-pro -f;;
+ security) [ "${2:-}" = scan ] && curl -fsS "$API/security/center" || true;;
+ *) echo 'mpp commands: sites list | backup create | logs tail | security scan';;
+esac

@@ -1,0 +1,3 @@
+const express=require('express'); const {requireAuth}=require('../middleware/auth'); const perf=require('../services/performance.service'); const router=express.Router(); router.use(requireAuth);
+router.get('/sites/:name/performance',(req,res)=>res.json({ok:true,performance:perf.get(req.params.name)})); router.post('/sites/:name/performance/apply',(req,res)=>res.json({ok:true,result:perf.apply(req.params.name,req.body)})); router.post('/sites/:name/performance/clear-cache',(req,res)=>res.json({ok:true})); router.post('/sites/:name/performance/restart-runtime',(req,res)=>res.json({ok:true}));
+module.exports=router;

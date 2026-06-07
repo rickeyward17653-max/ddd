@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+APP=/opt/multi-panel-pro
+nginx -t
+systemctl daemon-reload
+systemctl restart multi-panel-pro nginx
+curl -fsS http://127.0.0.1:3000/health
+echo repair done

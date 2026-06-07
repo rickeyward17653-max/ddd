@@ -1,0 +1,6 @@
+{
+  "id": "react-vite",
+  "type": "node-build",
+  "name": "React Vite",
+  "requiresDatabase": false
+}
